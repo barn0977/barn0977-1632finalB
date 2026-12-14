@@ -17,27 +17,34 @@ public class Main {
                 while (true) {
                     ArrayList<String> storage = new ArrayList<>();
                     System.out.println("\nEnter A Number Between 1 - 9 Digits");
-                    System.out.print("Type = Go Back To Menu \n");
-
+                    System.out.print("Type BACK Go Back To Menu \n");
                     System.out.print("Enter A Value: ");
+
                     number = scanner.next();
-                    if (number.matches("[0-9]{1,9}")) {
-                        System.out.println("\nProblem " + numCase);
-                        Computation.mathCalculation(number, 0, "", storage);
+                    if (number.endsWith("=")) {
+                        number = number.substring(0, number.length() -1);
+                        if (number.matches("[0-9]{1,9}")) {
+                            System.out.println("\nProblem " + numCase);
+                            Computation.mathCalculation(number, 0, "", storage);
 
-                        if (storage.isEmpty()) {
-                            System.out.print("  IMPOSSIBLE\n");
+                            if (storage.isEmpty()) {
+                                System.out.print("  IMPOSSIBLE\n");
 
-                        }else {
-                            for (String solution : storage) {
-                                System.out.println("  " +solution + "=");
+                            }else {
+                                for (String solution : storage) {
+                                    System.out.println("  " +solution + "=");
+                                }
                             }
+                            numCase ++;
                         }
-                        numCase ++;
                     }
 
                     else {
-                        System.out.print("\nPlease Enter A Number Within The Range \n");
+                        System.out.print("\nPlease Enter A Number Within The Range");
+                        System.out.println("\nDon't Forget The = At The End Of The Numbers");
+                    }
+                    if (number.equals("BACK")) {
+                        break;
                     }
                     if (number.equals("=")) {
                         break;
